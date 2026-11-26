@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Конвейер бизнес-моделей</title>
+<meta name="description" content="Прототип: свежие стартапы YC, отбор по пяти критериям, критик и независимый проверяющий другого вендора, колода карт с баллами">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Лендинг сдачи: что сделано, видео, колода, установка, что дальше. Те же цвета, что у пульта и колоды */
+:root{
+  --bg:#0c121c; --bg-2:#14203a; --fg:#e7ebf1; --muted:#9ba6b7; --line:#273245; --panel:#141d2b; --panel-2:#1a2536;
+  --accent:#8ea8ff; --accent-ink:#0c121c; --go:#5fcf95;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{--bg:#eef2f6;--bg-2:#dce3eb;--fg:#141a24;--muted:#4e5869;--line:#c9d2de;--panel:#ffffff;--panel-2:#f3f5f8;--accent:#2747b8;--accent-ink:#fff;--go:#1d7a4b;color-scheme:light}}
+*{box-sizing:border-box}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+body{margin:0;background:radial-gradient(110% 60% at 50% 0%,var(--bg-2),var(--bg) 70%) fixed,var(--bg);color:var(--fg);font:16px/1.6 var(--f-body);
+  padding:48px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.02;font-weight:800}
+h2{font-size:26px;font-weight:800}
+h3{font-size:17px}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);font-size:18px;max-width:64ch}
+.hero{display:flex;flex-direction:column;gap:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;min-height:52px;border-radius:14px;font:700 16px var(--f-body);text-decoration:none;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.sec{border:1px solid var(--line);background:var(--panel);color:var(--fg)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font:800 34px/1 var(--f-display)}
+.stat span{color:var(--muted);font-size:14px}
+video{width:100%;border-radius:18px;border:1px solid var(--line);background:#000;display:block}
+section{display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.box p{color:var(--muted);font-size:15px}
+pre{margin:0;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font:500 13.5px/1.6 var(--f-mono);color:var(--fg)}
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:12px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);font:800 15px var(--f-display)}
+.note{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+footer{color:var(--muted);font-size:14px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Тестовое задание · прототип</span>
+    <h1>Конвейер, который ищет модель с первой оплатой за 3 месяца</h1>
+    <p class="lede">Берёт свежие стартапы из каталога Y Combinator, отсеивает по пяти критериям, оставшиеся разбирает критик, а его факты проверяет независимая нейросеть другого вендора. На выходе колода одинаковых карт с баллом, паспортом каждого утверждения и рейтингом.</p>
+    <div class="actions">
+      <a class="btn pri" href="deck.html">Открыть колоду</a>
+      <a class="btn sec" href="#video">Смотреть видео, 2 мин</a>
+      <a class="btn sec" href="#install">Поставить у себя</a>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>13</b><span>моделей из YC Fall 2026</span></div>
+    <div class="stat"><b>5</b><span>прошли отбор, в колоде</span></div>
+    <div class="stat"><b>8</b><span>отсеяны с причиной</span></div>
+    <div class="stat"><b>44%</b><span>сильных фактов критика проверяющий не подтвердил в первом прогоне</span></div>
+  </div>
+
+  <section id="video">
+    <h2>Как это работает, без звука, с подписями</h2>
+    <video src="demo.webm" controls preload="metadata" playsinline></video>
+  </section>
+
+  <section>
+    <h2>Что внутри</h2>
+    <div class="grid">
+      <div class="box"><h3>Отбор по пяти критериям</h3><p>Законно и онлайн без лицензии, повторяющиеся деньги, без кредита и чужих денег, не трейдинг и не госсервис, аналог от 300 млн. Решение принимает код: нет ссылки с доказательством, значит отказ. Каждый отказ в журнале с критерием и причиной.</p></div>
+      <div class="box"><h3>Критик и проверяющий не видят друг друга</h3><p>Критик (Claude) ищет, почему не сработает, и привязывает вывод к проверяемому факту. Проверяющий (GPT) получает только факт, ссылку и цитату и сам открывает страницу. Изоляция видна в журнале по хэшам входов.</p></div>
+      <div class="box"><h3>Паспорт каждого утверждения</h3><p>Ссылка, дата, метод (первоисточник, расчёт, суждение модели, нужен человек) и уверенность. Уверенность не придумывает модель, её выводит код из метода и результата проверки.</p></div>
+      <div class="box"><h3>Балл считает код</h3><p>Пять осей под один вопрос собственника: скорость запуска теста, доступ к первым клиентам, простота первой оплаты, возражения критика после проверки, качество данных. Веса в конфиге и на ползунках в колоде.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Поставить у себя</h2>
+    <p class="note">По ссылке на колоду смотрится результат. Запускать проверку можно на своём компьютере: нейросети работают на подписках Claude и ChatGPT, ключи API не нужны и в коде их нет. Если нужен запуск прямо из браузера, разворачивается на сервере с ключом API.</p>
+    <ol class="steps">
+      <li><div><b>Что нужно:</b> Python 3.11+, uv, Claude Code и Codex CLI с входом в аккаунт. Доступ к репозиторию <a href="https://github.com/Amo808/bizmodel-pipeline">Amo808/bizmodel-pipeline</a> по приглашению.</div></li>
+      <li><div><b>Одна команда:</b><pre>git clone https://github.com/Amo808/bizmodel-pipeline && cd bizmodel-pipeline
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1   # Windows
+bash scripts/setup.sh                                        # macOS, Linux</pre></div></li>
+      <li><div><b>Пульт</b> откроется на http://127.0.0.1:8765: «Запустить проверку», ход по каждой компании, потом «Колода».</div></li>
+      <li><div><b>Или через Claude Code:</b><pre>/plugin marketplace add Amo808/bizmodel-pipeline
+/plugin install bizmodel@bizmodel-pipeline</pre>и дальше словами: «поставь и запусти конвейер», «поменяй веса», «покажи метрики прогона».</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Что дальше</h2>
+    <div class="grid">
+      <div class="box"><h3>Воронка до первой оплаты</h3><p>Выбранная из колоды модель идёт по этапам: выбрана, тест готовится, тест идёт, первая оплата или нет. План теста система пишет сама из «первого эксперимента» на карте.</p></div>
+      <div class="box"><h3>Отслеживание во времени</h3><p>Прогоны по расписанию, история балла уже копится. Дальше сигналы спроса графиками: поисковый интерес, трафик и вакансии аналогов, новые раунды.</p></div>
+      <div class="box"><h3>Обучение на фактах</h3><p>Итог каждого теста пишется на карту. После 10-20 тестов видно, какие оси на самом деле предсказывают оплату, и веса пересчитываются по фактам.</p></div>
+      <div class="box"><h3>Качество оценки</h3><p>Три прогона критика вместо одного, эталонный набор размеченных моделей, проверка каждой правки промпта цифрами.</p></div>
+    </div>
+  </section>
+
+  <footer>Амирбек Почобеков · <a href="https://amo808.github.io/portfolio/">портфолио</a></footer>
+</div>
+</body>
+</html>
